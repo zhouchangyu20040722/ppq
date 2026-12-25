@@ -86,7 +86,10 @@ function MicroStat({
     <figure className="border-t border-ink pt-3">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p aria-hidden="true" className="numeric text-[length:var(--step-5)] leading-[0.9] tracking-[-0.03em]">
+          <p
+            aria-hidden="true"
+            className="numeric whitespace-nowrap text-[length:var(--step-4)] leading-[0.9] tracking-[-0.03em]"
+          >
             {value.toLocaleString("en-US")}
             {unit && (
               <span className="ml-1 text-[length:var(--step--1)] tracking-normal text-ink-mute">

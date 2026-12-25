@@ -33,7 +33,7 @@ export function DataWall() {
         <dl className="mt-[var(--space-5)] grid gap-x-[var(--grid-gap)] gap-y-[var(--space-4)] sm:grid-cols-2 lg:grid-cols-4">
           {dataWall.map((figure, i) => (
             <Reveal key={figure.labelEn} delay={i * 0.06} className="border-t border-ink pt-3">
-              <dd className="numeric text-[length:var(--step-5)] leading-[0.9] tracking-[-0.03em]">
+              <dd className="numeric whitespace-nowrap text-[length:var(--step-4)] leading-[0.9] tracking-[-0.03em]">
                 <CountUp value={figure.value} suffix={figure.suffix} />
               </dd>
               <dt className="mt-2 text-[length:var(--step-0)] text-ink">{figure.labelZh}</dt>

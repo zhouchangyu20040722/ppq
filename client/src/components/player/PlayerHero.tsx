@@ -33,7 +33,7 @@ export function PlayerHero({ player }: { player: Player }) {
           <div className="lg:sticky lg:top-[var(--header-h)]">
             <motion.div
               style={{ scale, y, ...sharedPortraitStyle(player.slug) }}
-              className="relative h-[52svh] w-full overflow-hidden lg:h-[calc(100svh-var(--header-h))]"
+              className="relative aspect-[4/5] w-full overflow-hidden lg:aspect-auto lg:h-[calc(100svh-var(--header-h))]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, ease: EASE_OUT }}

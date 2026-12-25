@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import { useReducedMotion } from "framer-motion";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -12,8 +12,26 @@ import { scrollMemory } from "@/lib/nav";
 import { site } from "@/data/site";
 import { playerBySlug } from "@/data/players";
 import Home from "@/pages/Home";
-import PlayerPage from "@/pages/PlayerPage";
 import NotFound from "@/pages/NotFound";
+
+/** Route-level code split: the dossier bundle is fetched on demand. */
+const PlayerPage = lazy(() => import("@/pages/PlayerPage"));
+
+/** Designed, never blank: the route fallback is a plate, not a spinner. */
+function RouteFallback() {
+  return (
+    <div className="shell flex min-h-[80svh] flex-col justify-center">
+      <p className="eyebrow">LOADING THE PLATE</p>
+      <p className="mt-3 font-[family-name:var(--font-serif-zh)] text-[length:var(--step-3)]">
+        正在调出档案
+        <span className="ml-2 text-ink-mute">Retrieving dossier…</span>
+      </p>
+      <div className="mt-4 h-px w-full max-w-md overflow-hidden bg-rule">
+        <span className="block h-px w-1/3 animate-pulse bg-vermilion" />
+      </div>
+    </div>
+  );
+}
 
 /**
  * Scroll memory: the index page lives at one scroll position, so leaving it for
@@ -65,7 +83,11 @@ function Shell() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/player/:slug">
-            {(params) => <PlayerPage slug={params.slug ?? ""} />}
+            {(params) => (
+              <Suspense fallback={<RouteFallback />}>
+                <PlayerPage slug={params.slug ?? ""} />
+              </Suspense>
+            )}
           </Route>
           <Route component={NotFound} />
         </Switch>

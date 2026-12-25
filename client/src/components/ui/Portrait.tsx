@@ -67,7 +67,9 @@ export function Portrait({
     >
       <svg
         viewBox="0 0 400 520"
-        preserveAspectRatio="xMidYMax meet"
+        preserveAspectRatio={
+          variant === "thumb" ? "xMidYMid meet" : "xMidYMax slice"
+        }
         className="h-full w-full mix-blend-multiply"
         aria-hidden="true"
         focusable="false"
@@ -89,10 +91,9 @@ export function Portrait({
           </linearGradient>
           <mask id={maskId}>
             <rect width="400" height="520" fill="black" />
-            <circle cx="200" cy="152" r="70" fill="white" />
-            <path d="M118 520c0-104 36-168 82-168s82 64 82 168Z" fill="white" />
-            <path d="M188 214h24v44h-24z" fill="white" />
-            <circle cx="300" cy="110" r="38" fill="white" opacity="0.85" />
+            <circle cx="200" cy="150" r="80" fill="white" />
+            <path d="M96 560c0-118 40-190 104-190s104 72 104 190Z" fill="white" />
+            <path d="M172 218h56v40h-56z" fill="white" />
           </mask>
         </defs>
 
