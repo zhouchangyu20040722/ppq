@@ -150,7 +150,17 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+// The Manus runtime and debug collector are editing-time tooling: they inline a
+// ~360 kB script and talk to dev-only endpoints that do not exist on a static
+// host. Keep them locally, drop them from hosted builds (VERCEL=1 is set there).
+const useManusTooling = !process.env.VERCEL || process.env.MANUS_TOOLING === "1";
+
+const plugins = [
+  react(),
+  tailwindcss(),
+  jsxLocPlugin(),
+  ...(useManusTooling ? [vitePluginManusRuntime(), vitePluginManusDebugCollector()] : []),
+];
 
 export default defineConfig({
   plugins,
