@@ -1,0 +1,79 @@
+/* ============================================================================
+   DESIGN TOKENS — "40mm Universe"
+   Single source of truth for colour, type scale, spacing, motion, grid.
+   Nothing in a component may hard-code one of these values.
+   ========================================================================= */
+
+:root {
+  /* --- Colour: three-colour system only --------------------------------- */
+  --paper: #f4f1ec; /* 纸感 off-white */
+  --paper-deep: #eae5dc; /* paper in shadow, hairlines backgrounds */
+  --ink: #111110; /* 墨黑 */
+  --ink-soft: #4a4844; /* body copy on paper (7.6:1 on paper) */
+  --ink-mute: #75726c; /* meta copy (4.6:1 on paper — AA for normal text) */
+  --vermilion: #d8322a; /* 朱红 — the only accent */
+  --vermilion-deep: #a8241f; /* accent on paper for small text (5.4:1) */
+  --rule: rgb(17 17 16 / 0.1); /* 1px hairline */
+  --rule-strong: rgb(17 17 16 / 0.24);
+  --paper-inverse-rule: rgb(244 241 236 / 0.16);
+
+  /* --- Type families ----------------------------------------------------- */
+  --font-serif-zh: "Noto Serif SC", "Songti SC", serif;
+  --font-sans-zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif-en: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Fluid type scale (8px baseline, clamp-based) ---------------------- */
+  --step--2: clamp(0.625rem, 0.6rem + 0.12vw, 0.6875rem); /* 10–11 */
+  --step--1: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem); /* 12–13 */
+  --step-0: clamp(0.875rem, 0.85rem + 0.2vw, 1rem); /* 14–16 */
+  --step-1: clamp(1rem, 0.95rem + 0.3vw, 1.25rem); /* 16–20 */
+  --step-2: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem); /* 20–28 */
+  --step-3: clamp(1.75rem, 1.45rem + 1.4vw, 2.75rem); /* 28–44 */
+  --step-4: clamp(2.25rem, 1.6rem + 3vw, 4.5rem); /* 36–72 */
+  --step-5: clamp(3rem, 1.9rem + 5.4vw, 7rem); /* 48–112 */
+  --step-6: clamp(4rem, 1.8rem + 10vw, 11rem); /* 64–176 */
+  --step-7: clamp(4.5rem, 1rem + 16vw, 12rem); /* 72–192 — 12vw headline */
+
+  --leading-tight: 0.92;
+  --leading-snug: 1.12;
+  --leading-body: 1.75;
+
+  /* --- Spacing: 8px baseline -------------------------------------------- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+  --space-9: 12rem;
+
+  /* --- Layout ----------------------------------------------------------- */
+  --shell-max: 1680px;
+  --shell-pad: clamp(1.25rem, 4vw, 4.5rem);
+  --grid-gap: clamp(1rem, 1.6vw, 1.75rem);
+  --header-h: 4.5rem;
+  --measure: 34ch;
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 400ms;
+  --dur-slow: 700ms;
+
+  /* --- Portrait / halftone --------------------------------------------- */
+  --halftone-dot: 3px;
+  --halftone-gap: 4px;
+}
+
+/* Reduced motion: kill parallax + long transitions, keep structure intact. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-mid: 1ms;
+    --dur-slow: 1ms;
+  }
+}

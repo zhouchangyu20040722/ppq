@@ -1,0 +1,224 @@
+@import "./styles/tokens.css";
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Tailwind v4 theme bridge. Every value points at a token in tokens.css —
+   components may not invent colours, sizes or easings of their own.
+   ------------------------------------------------------------------------ */
+@theme {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-deep: var(--vermilion-deep);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+
+  --font-serif-zh: var(--font-serif-zh);
+  --font-sans-zh: var(--font-sans-zh);
+  --font-serif-en: var(--font-serif-en);
+  --font-mono: var(--font-mono);
+
+  --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+}
+
+/* ------------------------------- Base ----------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + var(--space-2));
+    background-color: var(--paper);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans-zh);
+    font-weight: 400;
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif-zh);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--vermilion);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Never leave an interaction without a visible focus ring. */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 3px;
+  }
+}
+
+/* ------------------------------ Components ------------------------------- */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: var(--shell-max);
+    margin-inline: auto;
+    padding-inline: var(--shell-pad);
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    line-height: 1.4;
+    color: var(--ink-mute);
+  }
+
+  .numeric {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Hit area ≥ 44px without changing the visual size. */
+  .tap {
+    min-height: 44px;
+    min-width: var(--space-1);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    translate: -50% -120%;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    transition: translate var(--dur-fast) var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    translate: -50% 0.5rem;
+    outline-color: var(--vermilion);
+  }
+}
+
+/* ------------------------- Scroll system / cursor ------------------------ */
+
+/* The custom wheel loop owns momentum; native smooth scroll would fight it. */
+html.lenis-on {
+  scroll-behavior: auto;
+}
+
+html:not(.lenis-on) {
+  scroll-behavior: smooth;
+}
+
+@media (pointer: fine) {
+  html[data-cursor="on"],
+  html[data-cursor="on"] body,
+  html[data-cursor="on"] a,
+  html[data-cursor="on"] button {
+    cursor: none;
+  }
+
+  html[data-cursor="on"] input,
+  html[data-cursor="on"] textarea {
+    cursor: text;
+  }
+}
+
+/* View Transitions: the portrait morphs between index plate and hero. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-group(*) {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ----------------------------- Reduced motion ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
