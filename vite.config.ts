@@ -152,8 +152,11 @@ function vitePluginManusDebugCollector(): Plugin {
 
 // The Manus runtime and debug collector are editing-time tooling: they inline a
 // ~360 kB script and talk to dev-only endpoints that do not exist on a static
-// host. Keep them locally, drop them from hosted builds (VERCEL=1 is set there).
-const useManusTooling = !process.env.VERCEL || process.env.MANUS_TOOLING === "1";
+// host. Keep them locally, drop them from hosted builds (Cloudflare Pages sets
+// CF_PAGES=1, Vercel sets VERCEL=1). Force either way with MANUS_TOOLING=1|0.
+const isHostedBuild = Boolean(process.env.CF_PAGES || process.env.VERCEL);
+const useManusTooling =
+  process.env.MANUS_TOOLING === "1" || (process.env.MANUS_TOOLING !== "0" && !isHostedBuild);
 
 const plugins = [
   react(),
